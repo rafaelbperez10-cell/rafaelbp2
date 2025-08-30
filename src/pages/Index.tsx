@@ -390,121 +390,142 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      {/* Skip to main content link for keyboard users */}
+      <a 
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 bg-accent text-accent-foreground px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+      >
+        Pular para o conteúdo principal
+      </a>
+      
+    <Header />
 
-      {/* Hero Section */}
-      <Section id="inicio" className="min-h-screen flex items-center justify-center" fullWidth>
-        <div 
-          className="w-full min-h-screen flex items-center justify-center"
-          style={{ backgroundColor: '#0A0A0A' }}
+    <main id="main-content" role="main">
+        {/* Hero Section */}
+        <Section 
+          id="inicio" 
+          className="min-h-screen flex items-center justify-center" 
+          fullWidth
+          role="banner"
+          aria-labelledby="hero-title"
         >
-          <div className="container mx-auto px-4 text-center">
-            <div className="max-w-4xl mx-auto">
-              {/* Main Title */}
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-montserrat font-bold text-white mb-6 leading-tight">
-                Transforme seu negócio com{' '}
-                <span style={{ color: '#F5B400' }}>alta performance</span>
-              </h1>
-              
-              {/* Sub-headline */}
-              <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-3xl mx-auto leading-relaxed">
-                Assessoria especializada em estratégias inovadoras que geram{' '}
-                <span style={{ color: '#F5B400' }}>resultados excepcionais</span>{' '}
-                e crescimento sustentável para empresas visionárias.
-              </p>
+          <div 
+            className="w-full min-h-screen flex items-center justify-center"
+            style={{ backgroundColor: '#0A0A0A' }}
+          >
+            <div className="container mx-auto px-4 text-center">
+              <div className="max-w-4xl mx-auto">
+                {/* Main Title */}
+                <h1 id="hero-title" className="text-5xl md:text-6xl lg:text-7xl font-montserrat font-bold text-white mb-6 leading-tight">
+                  Transforme seu negócio com{' '}
+                  <span style={{ color: '#F5B400' }}>alta performance</span>
+                </h1>
+                
+                {/* Sub-headline */}
+                <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-3xl mx-auto leading-relaxed">
+                  Assessoria especializada em estratégias inovadoras que geram{' '}
+                  <span style={{ color: '#F5B400' }}>resultados excepcionais</span>{' '}
+                  e crescimento sustentável para empresas visionárias.
+                </p>
 
-              {/* Primary CTA */}
-              <div className="mb-20">
-                <CtaButton 
-                  variant="success" 
-                  size="lg"
-                  onClick={() => scrollToSection('#contato')}
-                  className="text-lg px-12 py-5"
-                >
-                  Comece Agora
-                  <ArrowRight size={24} className="ml-3" />
-                </CtaButton>
-              </div>
+                {/* Primary CTA */}
+                <div className="mb-20">
+                  <CtaButton 
+                    variant="success" 
+                    size="lg"
+                    onClick={() => scrollToSection('#contato')}
+                    className="text-lg px-12 py-5"
+                    aria-describedby="cta-description"
+                  >
+                    Comece Agora
+                    <ArrowRight size={24} className="ml-3" aria-hidden="true" />
+                  </CtaButton>
+                  <p id="cta-description" className="sr-only">
+                    Clique para ir para a seção de contato e iniciar sua transformação
+                  </p>
+                </div>
 
-              {/* KPIs Grid */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
-                <div className="text-center">
-                  <div className="text-4xl md:text-5xl font-montserrat font-bold mb-2" style={{ color: '#F5B400' }}>
-                    500+
+                {/* KPIs Grid */}
+                <section aria-labelledby="kpis-title" className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                  <h2 id="kpis-title" className="sr-only">Nossos números e resultados</h2>
+                  
+                  <div className="text-center">
+                    <div className="text-4xl md:text-5xl font-montserrat font-bold mb-2" style={{ color: '#F5B400' }} aria-label="500 empresas atendidas">
+                      500+
+                    </div>
+                    <div className="text-white/70 font-medium text-sm md:text-base">
+                      Empresas Atendidas
+                    </div>
                   </div>
-                  <div className="text-white/70 font-medium text-sm md:text-base">
-                    Empresas Atendidas
+                  
+                  <div className="text-center">
+                    <div className="text-4xl md:text-5xl font-montserrat font-bold mb-2" style={{ color: '#33C46A' }} aria-label="95 por cento de taxa de sucesso">
+                      95%
+                    </div>
+                    <div className="text-white/70 font-medium text-sm md:text-base">
+                      Taxa de Sucesso
+                    </div>
                   </div>
-                </div>
-                
-                <div className="text-center">
-                  <div className="text-4xl md:text-5xl font-montserrat font-bold mb-2" style={{ color: '#33C46A' }}>
-                    95%
+                  
+                  <div className="text-center">
+                    <div className="text-4xl md:text-5xl font-montserrat font-bold mb-2" style={{ color: '#F5B400' }} aria-label="Mais de 10 anos de experiência">
+                      10+
+                    </div>
+                    <div className="text-white/70 font-medium text-sm md:text-base">
+                      Anos de Experiência
+                    </div>
                   </div>
-                  <div className="text-white/70 font-medium text-sm md:text-base">
-                    Taxa de Sucesso
+                  
+                  <div className="text-center">
+                    <div className="text-4xl md:text-5xl font-montserrat font-bold mb-2" style={{ color: '#33C46A' }} aria-label="200 por cento de ROI médio">
+                      200%
+                    </div>
+                    <div className="text-white/70 font-medium text-sm md:text-base">
+                      ROI Médio
+                    </div>
                   </div>
-                </div>
-                
-                <div className="text-center">
-                  <div className="text-4xl md:text-5xl font-montserrat font-bold mb-2" style={{ color: '#F5B400' }}>
-                    10+
-                  </div>
-                  <div className="text-white/70 font-medium text-sm md:text-base">
-                    Anos de Experiência
-                  </div>
-                </div>
-                
-                <div className="text-center">
-                  <div className="text-4xl md:text-5xl font-montserrat font-bold mb-2" style={{ color: '#33C46A' }}>
-                    200%
-                  </div>
-                  <div className="text-white/70 font-medium text-sm md:text-base">
-                    ROI Médio
-                  </div>
-                </div>
+                </section>
               </div>
             </div>
           </div>
-        </div>
-      </Section>
+        </Section>
 
-      {/* Process Section */}
-      <Section>
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Column - Headline and Support Text */}
-          <div>
-            <h2 className="mb-6 text-balance">
-              Nossa abordagem <span style={{ color: '#F5B400' }}>sistemática</span> para seu sucesso
-            </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed">
-              Desenvolvemos uma metodologia comprovada que combina análise estratégica, 
-              planejamento personalizado e execução orientada por resultados. 
-              Cada etapa é cuidadosamente estruturada para maximizar o impacto e 
-              garantir a transformação sustentável do seu negócio.
-            </p>
+        {/* Process Section */}
+        <Section as="section" aria-labelledby="process-title">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Column - Headline and Support Text */}
+            <div>
+              <h2 id="process-title" className="mb-6 text-balance">
+                Nossa abordagem <span style={{ color: '#F5B400' }}>sistemática</span> para seu sucesso
+              </h2>
+              <p className="text-xl text-muted-foreground leading-relaxed">
+                Desenvolvemos uma metodologia comprovada que combina análise estratégica, 
+                planejamento personalizado e execução orientada por resultados. 
+                Cada etapa é cuidadosamente estruturada para maximizar o impacto e 
+                garantir a transformação sustentável do seu negócio.
+              </p>
+            </div>
+
+            {/* Right Column - Process Steps */}
+            <div>
+              <Stepper steps={processSteps} />
+            </div>
           </div>
 
-          {/* Right Column - Process Steps */}
-          <div>
-            <Stepper steps={processSteps} />
-          </div>
-        </div>
-
-        {/* Bridge Paragraph */}
-        <div className="mt-16 max-w-4xl mx-auto text-center">
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            A MAP estrutura cada projeto com base nessa metodologia, oferecendo 
-            <span style={{ color: '#F5B400' }}> serviços especializados</span> que se 
-            complementam para gerar resultados excepcionais. Nossa equipe multidisciplinar 
-            trabalha de forma integrada, garantindo que cada etapa seja executada com 
+          {/* Bridge Paragraph */}
+          <div className="mt-16 max-w-4xl mx-auto text-center">
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              A MAP estrutura cada projeto com base nessa metodologia, oferecendo 
+              <span style={{ color: '#F5B400' }}> serviços especializados</span> que se 
+              complementam para gerar resultados excepcionais. Nossa equipe multidisciplinar 
+              trabalha de forma integrada, garantindo que cada etapa seja executada com
             excelência e foco total no seu crescimento.
           </p>
         </div>
       </Section>
 
       {/* Services Section */}
-      <Section id="servicos">
+      <Section as="section" id="servicos" aria-labelledby="services-title">
         <SectionHeader
           subtitle="Nossos Serviços"
           title="Soluções que geram resultados excepcionais"
@@ -515,37 +536,38 @@ const Index = () => {
       </Section>
 
       {/* Método MAP Section */}
-      <Section id="metodo-map" className="bg-gradient-subtle">
+      <Section as="section" id="metodo-map" className="bg-gradient-subtle" aria-labelledby="metodo-map-title">
         <SectionHeader
           subtitle="Metodologia Exclusiva"
           title="Método MAP"
           description="Nossa abordagem integrada combina 4 pilares fundamentais para transformar seu negócio em uma máquina de alta performance e resultados sustentáveis."
         />
         
+        {/* Método MAP Section - Improved accessibility and structure */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
           {/* Pilar 1: Branding */}
           <BaseCard className="text-center">
             <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Award size={32} className="text-accent" />
+              <Award size={32} className="text-accent" aria-hidden="true" />
             </div>
             <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
               Branding
             </h3>
-            <ul className="text-muted-foreground space-y-2 text-left">
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+            <ul className="text-muted-foreground space-y-2 text-left" role="list">
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Identidade visual consistente
               </li>
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Posicionamento estratégico
               </li>
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Diferenciação competitiva
               </li>
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Experiência do cliente
               </li>
             </ul>
@@ -554,26 +576,26 @@ const Index = () => {
           {/* Pilar 2: Marketing */}
           <BaseCard className="text-center">
             <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <TrendingUp size={32} className="text-success" />
+              <TrendingUp size={32} className="text-success" aria-hidden="true" />
             </div>
             <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
               Marketing
             </h3>
-            <ul className="text-muted-foreground space-y-2 text-left">
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+            <ul className="text-muted-foreground space-y-2 text-left" role="list">
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Estratégias multicanal
               </li>
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Geração de leads qualificados
               </li>
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Automação inteligente
               </li>
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 ROI mensurável
               </li>
             </ul>
@@ -582,26 +604,26 @@ const Index = () => {
           {/* Pilar 3: Arquitetura de Vendas */}
           <BaseCard className="text-center">
             <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Target size={32} className="text-accent" />
+              <Target size={32} className="text-accent" aria-hidden="true" />
             </div>
             <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
               Arquitetura de Vendas
             </h3>
-            <ul className="text-muted-foreground space-y-2 text-left">
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+            <ul className="text-muted-foreground space-y-2 text-left" role="list">
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Processos estruturados
               </li>
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 CRM personalizado
               </li>
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Capacitação de equipes
               </li>
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Funil otimizado
               </li>
             </ul>
@@ -610,26 +632,26 @@ const Index = () => {
           {/* Pilar 4: Dados */}
           <BaseCard className="text-center">
             <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Zap size={32} className="text-success" />
+              <Zap size={32} className="text-success" aria-hidden="true" />
             </div>
             <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
               Dados
             </h3>
-            <ul className="text-muted-foreground space-y-2 text-left">
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+            <ul className="text-muted-foreground space-y-2 text-left" role="list">
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Analytics avançadas
               </li>
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 KPIs estratégicos
               </li>
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Business Intelligence
               </li>
-              <li className="flex items-start">
-                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+              <li className="flex items-start" role="listitem">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0" aria-hidden="true"></span>
                 Tomada de decisão data-driven
               </li>
             </ul>
@@ -642,15 +664,19 @@ const Index = () => {
             variant="success" 
             size="lg"
             onClick={() => scrollToSection('#contato')}
+            aria-describedby="metodo-map-cta-description"
           >
             Comece Agora!
-            <ArrowRight size={20} className="ml-2" />
+            <ArrowRight size={20} className="ml-2" aria-hidden="true" />
           </CtaButton>
+          <p id="metodo-map-cta-description" className="sr-only">
+            Clique para entrar em contato e começar a implementar a metodologia MAP
+          </p>
         </div>
       </Section>
 
       {/* Comparison Section */}
-      <Section id="comparacao" className="bg-gradient-subtle">
+      <Section as="section" id="comparacao" className="bg-gradient-subtle" aria-labelledby="comparison-title">
         <SectionHeader
           subtitle="Por que escolher a MAP?"
           title="Compare e veja a diferença"
@@ -664,272 +690,307 @@ const Index = () => {
             variant="success" 
             size="lg"
             onClick={() => scrollToSection('#contato')}
+            aria-describedby="comparison-cta-description"
           >
             Quero estes Diferenciais
-            <ArrowRight size={20} className="ml-2" />
+            <ArrowRight size={20} className="ml-2" aria-hidden="true" />
           </CtaButton>
+          <p id="comparison-cta-description" className="sr-only">
+            Clique para entrar em contato e obter estes diferenciais para sua empresa
+          </p>
         </div>
       </Section>
 
       {/* Methodology Section */}
-      <Section id="metodologia" className="bg-gradient-subtle">
+      <Section as="section" id="metodologia" className="bg-gradient-subtle" aria-labelledby="methodology-title">
         <SectionHeader
           subtitle="Nossa Metodologia"
           title="Processo comprovado para alta performance"
           description="Desenvolvemos uma metodologia única que combina análise estratégica, implementação prática e acompanhamento contínuo."
         />
-        <div className="grid md:grid-cols-2 gap-8">
-          {methodology.map((item, index) => (
-            <BaseCard key={index} className="flex items-start space-x-6">
-              <div className="flex-shrink-0">
-                <div className="w-16 h-16 bg-accent text-accent-foreground rounded-full flex items-center justify-center text-xl font-bold">
-                  {item.step}
+          <div className="grid md:grid-cols-2 gap-8">
+            {methodology.map((item, index) => (
+              <BaseCard key={index} className="flex items-start space-x-6">
+                <div className="flex-shrink-0">
+                  <div 
+                    className="w-16 h-16 bg-accent text-accent-foreground rounded-full flex items-center justify-center text-xl font-bold"
+                    aria-label={`Etapa ${item.step}`}
+                  >
+                    {item.step}
+                  </div>
                 </div>
-              </div>
-              <div className="flex-grow">
-                <h4 className="mb-3">{item.title}</h4>
-                <p className="text-muted-foreground">
-                  {item.description}
-                </p>
-              </div>
-            </BaseCard>
-          ))}
-        </div>
-      </Section>
+                <div className="flex-grow">
+                  <h4 className="mb-3">{item.title}</h4>
+                  <p className="text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+              </BaseCard>
+            ))}
+          </div>
+        </Section>
 
-      {/* Technology Section */}
-      <Section id="tecnologia">
-        <SectionHeader
-          subtitle="Tecnologias & Ferramentas"
-          title="Integramos as melhores soluções do mercado"
-          description="Utilizamos um ecossistema de ferramentas líderes de mercado para maximizar a eficiência e gerar insights estratégicos que impulsionam resultados."
-        />
-        
-        <LogoCloud logos={technologyLogos} />
-        
-        <div className="text-center mt-12">
-          <p className="text-muted-foreground mb-8 max-w-3xl mx-auto">
-            Nossa metodologia integra essas tecnologias de forma inteligente, 
-            criando um <span className="text-accent font-semibold">ecossistema otimizado</span> que 
-            automatiza processos, centraliza dados e acelera a tomada de decisões estratégicas.
-          </p>
-          <CtaButton 
-            variant="accent" 
-            size="lg"
-            onClick={() => scrollToSection('#contato')}
-          >
-            Ver Nossa Stack Completa
-            <ArrowRight size={20} className="ml-2" />
-          </CtaButton>
-        </div>
-      </Section>
-
-      {/* Testimonials Section */}
-      <Section 
-        id="depoimentos" 
-        className="relative"
-        style={{ backgroundColor: '#1A1A1A' }}
-      >
-        <div 
-          className="absolute inset-0 border border-opacity-30 rounded-3xl mx-4"
-          style={{ borderColor: '#333333' }}
-        />
-        <div className="relative z-10">
+        {/* Technology Section */}
+        <Section as="section" id="tecnologia" aria-labelledby="technology-title">
           <SectionHeader
-            subtitle="Depoimentos"
-            title="O que nossos clientes dizem"
-            description="Histórias reais de transformação e sucesso de empresas que escolheram a MAP para acelerar seu crescimento."
+            subtitle="Tecnologias & Ferramentas"
+            title="Integramos as melhores soluções do mercado"
+            description="Utilizamos um ecossistema de ferramentas líderes de mercado para maximizar a eficiência e gerar insights estratégicos que impulsionam resultados."
           />
-          <div className="grid md:grid-cols-2 gap-8 auto-rows-fr">
-            {extendedTestimonials.map((testimonial, index) => (
+          
+          <LogoCloud logos={technologyLogos} />
+          
+          <div className="text-center mt-12">
+            <p className="text-muted-foreground mb-8 max-w-3xl mx-auto">
+              Nossa metodologia integra essas tecnologias de forma inteligente, 
+              criando um <span className="text-accent font-semibold">ecossistema otimizado</span> que 
+              automatiza processos, centraliza dados e acelera a tomada de decisões estratégicas.
+            </p>
+            <CtaButton 
+              variant="accent" 
+              size="lg"
+              onClick={() => scrollToSection('#contato')}
+              aria-describedby="tech-cta-description"
+            >
+              Ver Nossa Stack Completa
+              <ArrowRight size={20} className="ml-2" aria-hidden="true" />
+            </CtaButton>
+            <p id="tech-cta-description" className="sr-only">
+              Clique para entrar em contato e conhecer todas as tecnologias que utilizamos
+            </p>
+          </div>
+        </Section>
+
+        {/* Testimonials Section */}
+        <Section 
+          as="section"
+          id="depoimentos" 
+          className="relative"
+          style={{ backgroundColor: '#1A1A1A' }}
+          aria-labelledby="testimonials-title"
+        >
+          <div 
+            className="absolute inset-0 border border-opacity-30 rounded-3xl mx-4"
+            style={{ borderColor: '#333333' }}
+            aria-hidden="true"
+          />
+          <div className="relative z-10">
+            <SectionHeader
+              subtitle="Depoimentos"
+              title="O que nossos clientes dizem"
+              description="Histórias reais de transformação e sucesso de empresas que escolheram a MAP para acelerar seu crescimento."
+            />
+            <div className="grid md:grid-cols-2 gap-8 auto-rows-fr">
+              {extendedTestimonials.map((testimonial, index) => (
+                <TestimonialCard key={index} {...testimonial} />
+              ))}
+            </div>
+            
+            <div className="text-center mt-16">
+              <CtaButton 
+                variant="success" 
+                size="lg"
+                onClick={() => scrollToSection('#contato')}
+                aria-describedby="testimonials-cta-description"
+              >
+                Quero Resultados Assim
+                <ArrowRight size={20} className="ml-2" aria-hidden="true" />
+              </CtaButton>
+              <p id="testimonials-cta-description" className="sr-only">
+                Clique para entrar em contato e obter resultados similares para sua empresa
+              </p>
+            </div>
+          </div>
+        </Section>
+
+        {/* Cases Section */}
+        <Section as="section" id="cases" aria-labelledby="cases-title">
+          <SectionHeader
+            subtitle="Cases de Sucesso"
+            title="Resultados reais comprovados"
+            description="Resultados reais de empresas que transformaram seus negócios com nossa assessoria especializada."
+          />
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
               <TestimonialCard key={index} {...testimonial} />
             ))}
           </div>
+        </Section>
+
+        {/* About Section */}
+        <Section as="section" id="sobre" className="bg-gradient-subtle" aria-labelledby="about-title">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <SectionHeader
+                subtitle="Sobre a MAP"
+                title="Especialistas em alta performance empresarial"
+                description="Somos uma consultoria boutique especializada em transformação de negócios através de estratégias inovadoras e metodologias comprovadas."
+                centered={false}
+              />
+              <div className="space-y-4 mb-8">
+                <div className="flex items-center space-x-3">
+                  <CheckCircle size={20} className="text-success" aria-hidden="true" />
+                  <span>Mais de 10 anos de experiência no mercado</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <CheckCircle size={20} className="text-success" aria-hidden="true" />
+                  <span>Metodologia proprietária comprovada</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <CheckCircle size={20} className="text-success" aria-hidden="true" />
+                  <span>Equipe multidisciplinar especializada</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <CheckCircle size={20} className="text-success" aria-hidden="true" />
+                  <span>Acompanhamento personalizado em todo processo</span>
+                </div>
+              </div>
+              <CtaButton 
+                variant="accent" 
+                size="lg"
+                onClick={() => scrollToSection('#contato')}
+                aria-describedby="about-cta-description"
+              >
+                Conhecer Nossa Equipe
+              </CtaButton>
+              <p id="about-cta-description" className="sr-only">
+                Clique para entrar em contato e conhecer nossa equipe especializada
+              </p>
+            </div>
+            <div className="space-y-6">
+              <BaseCard>
+                <div className="flex items-center space-x-4 mb-4">
+                  <Zap size={24} className="text-accent" aria-hidden="true" />
+                  <h4>Inovação Constante</h4>
+                </div>
+                <p className="text-muted-foreground">
+                  Utilizamos as mais avançadas ferramentas e metodologias do mercado para garantir resultados superiores.
+                </p>
+              </BaseCard>
+              <BaseCard>
+                <div className="flex items-center space-x-4 mb-4">
+                  <Shield size={24} className="text-success" aria-hidden="true" />
+                  <h4>Confiabilidade</h4>
+                </div>
+                <p className="text-muted-foreground">
+                  Relacionamentos duradouros baseados em transparência, ética e entrega consistente de valor.
+                </p>
+              </BaseCard>
+              <BaseCard>
+                <div className="flex items-center space-x-4 mb-4">
+                  <Award size={24} className="text-accent" aria-hidden="true" />
+                  <h4>Excelência</h4>
+                </div>
+                <p className="text-muted-foreground">
+                  Compromisso com a excelência em cada projeto, superando expectativas e gerando impacto real.
+                </p>
+              </BaseCard>
+            </div>
+          </div>
+        </Section>
+
+        {/* FAQ Section */}
+        <Section as="section" id="faq" className="bg-gradient-subtle" aria-labelledby="faq-title">
+          <SectionHeader
+            subtitle="Perguntas Frequentes"
+            title="Tire suas dúvidas sobre a MAP"
+            description="Respostas para as principais questões sobre nossa metodologia, processos e como podemos transformar seu negócio."
+          />
           
-          <div className="text-center mt-16">
-            <CtaButton 
-              variant="success" 
-              size="lg"
-              onClick={() => scrollToSection('#contato')}
-            >
-              Quero Resultados Assim
-              <ArrowRight size={20} className="ml-2" />
-            </CtaButton>
-          </div>
-        </div>
-      </Section>
-
-      {/* Testimonials Section */}
-      <Section id="cases">
-        <SectionHeader
-          subtitle="Cases de Sucesso"
-          title="O que nossos clientes dizem"
-          description="Resultados reais de empresas que transformaram seus negócios com nossa assessoria especializada."
-        />
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <TestimonialCard key={index} {...testimonial} />
-          ))}
-        </div>
-      </Section>
-
-      {/* About Section */}
-      <Section id="sobre" className="bg-gradient-subtle">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <SectionHeader
-              subtitle="Sobre a MAP"
-              title="Especialistas em alta performance empresarial"
-              description="Somos uma consultoria boutique especializada em transformação de negócios através de estratégias inovadoras e metodologias comprovadas."
-              centered={false}
-            />
-            <div className="space-y-4 mb-8">
-              <div className="flex items-center space-x-3">
-                <CheckCircle size={20} className="text-success" />
-                <span>Mais de 10 anos de experiência no mercado</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <CheckCircle size={20} className="text-success" />
-                <span>Metodologia proprietária comprovada</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <CheckCircle size={20} className="text-success" />
-                <span>Equipe multidisciplinar especializada</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <CheckCircle size={20} className="text-success" />
-                <span>Acompanhamento personalizado em todo processo</span>
-              </div>
+          <div className="max-w-4xl mx-auto">
+            <FaqAccordion items={faqData} />
+            
+            <div className="text-center mt-12">
+              <p className="text-muted-foreground mb-6">
+                Não encontrou a resposta que procurava?
+              </p>
+              <CtaButton 
+                variant="accent" 
+                size="lg"
+                onClick={() => scrollToSection('#contato')}
+                aria-describedby="faq-cta-description"
+              >
+                Fale com Nossa Equipe
+                <ArrowRight size={20} className="ml-2" aria-hidden="true" />
+              </CtaButton>
+              <p id="faq-cta-description" className="sr-only">
+                Clique para entrar em contato e esclarecer suas dúvidas com nossa equipe
+              </p>
             </div>
-            <CtaButton 
-              variant="accent" 
-              size="lg"
-              onClick={() => scrollToSection('#contato')}
-            >
-              Conhecer Nossa Equipe
-            </CtaButton>
           </div>
-          <div className="space-y-6">
-            <BaseCard>
-              <div className="flex items-center space-x-4 mb-4">
-                <Zap size={24} className="text-accent" />
-                <h4>Inovação Constante</h4>
+        </Section>
+
+        {/* Contact Section */}
+        <Section as="section" id="contato" aria-labelledby="contact-title">
+          <SectionHeader
+            subtitle="Entre em Contato"
+            title="Pronto para transformar seu negócio?"
+            description="Agende uma consultoria gratuita e descubra como podemos acelerar o crescimento da sua empresa."
+          />
+          <div className="grid lg:grid-cols-3 gap-8 items-start">
+            {/* Email Card */}
+            <BaseCard className="text-center">
+              <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Mail size={32} className="text-accent" aria-hidden="true" />
               </div>
-              <p className="text-muted-foreground">
-                Utilizamos as mais avançadas ferramentas e metodologias do mercado para garantir resultados superiores.
+              <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
+                Fale Conosco por E-mail
+              </h3>
+              <p className="text-muted-foreground mb-6 leading-relaxed">
+                Envie sua mensagem diretamente para nossa equipe. 
+                Responderemos em até 24 horas com uma proposta personalizada.
+              </p>
+              <CtaButton 
+                variant="accent"
+                size="lg"
+                className="w-full"
+                onClick={() => window.location.href = 'mailto:contato@mapassessoria.com.br?subject=Interesse nos serviços MAP&body=Olá! Gostaria de saber mais sobre os serviços da MAP.'}
+                aria-describedby="email-cta-description"
+              >
+                <Mail size={18} className="mr-2" aria-hidden="true" />
+                Abrir E-mail
+              </CtaButton>
+              <p id="email-cta-description" className="sr-only">
+                Clique para abrir seu cliente de email e enviar uma mensagem para nossa equipe
               </p>
             </BaseCard>
-            <BaseCard>
-              <div className="flex items-center space-x-4 mb-4">
-                <Shield size={24} className="text-success" />
-                <h4>Confiabilidade</h4>
+
+            {/* Schedule Card */}
+            <BaseCard className="text-center">
+              <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Target size={32} className="text-success" aria-hidden="true" />
               </div>
-              <p className="text-muted-foreground">
-                Relacionamentos duradouros baseados em transparência, ética e entrega consistente de valor.
+              <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
+                Agende uma Reunião
+              </h3>
+              <p className="text-muted-foreground mb-6 leading-relaxed">
+                Marque uma consultoria gratuita de 30 minutos para discutir 
+                seus desafios e como podemos ajudar.
+              </p>
+              <CtaButton 
+                variant="success"
+                size="lg"
+                className="w-full"
+                onClick={() => window.open('https://calendly.com/map-assessoria', '_blank')}
+                aria-describedby="schedule-cta-description"
+              >
+                <CheckCircle size={18} className="mr-2" aria-hidden="true" />
+                Agende Agora
+              </CtaButton>
+              <p id="schedule-cta-description" className="sr-only">
+                Clique para abrir o calendário e agendar uma consultoria gratuita de 30 minutos
               </p>
             </BaseCard>
-            <BaseCard>
-              <div className="flex items-center space-x-4 mb-4">
-                <Award size={24} className="text-accent" />
-                <h4>Excelência</h4>
-              </div>
-              <p className="text-muted-foreground">
-                Compromisso com a excelência em cada projeto, superando expectativas e gerando impacto real.
-              </p>
-            </BaseCard>
-          </div>
-        </div>
-      </Section>
 
-      {/* FAQ Section */}
-      <Section id="faq" className="bg-gradient-subtle">
-        <SectionHeader
-          subtitle="Perguntas Frequentes"
-          title="Tire suas dúvidas sobre a MAP"
-          description="Respostas para as principais questões sobre nossa metodologia, processos e como podemos transformar seu negócio."
-        />
-        
-        <div className="max-w-4xl mx-auto">
-          <FaqAccordion items={faqData} />
-          
-          <div className="text-center mt-12">
-            <p className="text-muted-foreground mb-6">
-              Não encontrou a resposta que procurava?
-            </p>
-            <CtaButton 
-              variant="accent" 
-              size="lg"
-              onClick={() => scrollToSection('#contato')}
-            >
-              Fale com Nossa Equipe
-              <ArrowRight size={20} className="ml-2" />
-            </CtaButton>
-          </div>
-        </div>
-      </Section>
-
-      {/* Contact Section */}
-      <Section id="contato">
-        <SectionHeader
-          subtitle="Entre em Contato"
-          title="Pronto para transformar seu negócio?"
-          description="Agende uma consultoria gratuita e descubra como podemos acelerar o crescimento da sua empresa."
-        />
-        <div className="grid lg:grid-cols-3 gap-8 items-start">
-          {/* Email Card */}
-          <BaseCard className="text-center">
-            <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Mail size={32} className="text-accent" />
+            {/* Contact Form */}
+            <div>
+              <ContactForm />
             </div>
-            <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
-              Fale Conosco por E-mail
-            </h3>
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              Envie sua mensagem diretamente para nossa equipe. 
-              Responderemos em até 24 horas com uma proposta personalizada.
-            </p>
-            <CtaButton 
-              variant="accent"
-              size="lg"
-              className="w-full"
-              onClick={() => window.location.href = 'mailto:contato@mapassessoria.com.br?subject=Interesse nos serviços MAP&body=Olá! Gostaria de saber mais sobre os serviços da MAP.'}
-            >
-              <Mail size={18} className="mr-2" />
-              Abrir E-mail
-            </CtaButton>
-          </BaseCard>
-
-          {/* Schedule Card */}
-          <BaseCard className="text-center">
-            <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Target size={32} className="text-success" />
-            </div>
-            <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
-              Agende uma Reunião
-            </h3>
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              Marque uma consultoria gratuita de 30 minutos para discutir 
-              seus desafios e como podemos ajudar.
-            </p>
-            <CtaButton 
-              variant="success"
-              size="lg"
-              className="w-full"
-              onClick={() => window.open('https://calendly.com/map-assessoria', '_blank')}
-            >
-              <CheckCircle size={18} className="mr-2" />
-              Agende Agora
-            </CtaButton>
-          </BaseCard>
-
-          {/* Contact Form */}
-          <div>
-            <ContactForm />
           </div>
-        </div>
       </Section>
+    </main>
 
-      <Footer />
+    <Footer />
     </div>
   );
 };

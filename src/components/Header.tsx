@@ -55,18 +55,21 @@ const Header: React.FC = () => {
             </span>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
-            {navigationItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className="text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
+      <nav 
+        className="hidden lg:flex items-center space-x-8"
+        role="navigation"
+        aria-label="Navegação principal"
+      >
+        {navigationItems.map((item) => (
+          <button
+            key={item.label}
+            onClick={() => scrollToSection(item.href)}
+            className="text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background focus:text-foreground"
+          >
+            {item.label}
+          </button>
+        ))}
+      </nav>
 
           {/* CTA Button - Desktop */}
           <div className="hidden lg:block">
@@ -91,13 +94,17 @@ const Header: React.FC = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-border">
-            <nav className="flex flex-col space-y-4">
+          <nav 
+            className="lg:hidden py-4 border-t border-border"
+            role="navigation"
+            aria-label="Navegação móvel"
+          >
+            <div className="flex flex-col space-y-4">
               {navigationItems.map((item) => (
                 <button
                   key={item.label}
                   onClick={() => scrollToSection(item.href)}
-                  className="text-left text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium py-2"
+                  className="text-left text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium py-2 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background focus:text-foreground"
                 >
                   {item.label}
                 </button>
@@ -112,8 +119,8 @@ const Header: React.FC = () => {
                   Fale Conosco
                 </CtaButton>
               </div>
-            </nav>
-          </div>
+            </div>
+          </nav>
         )}
       </div>
     </header>

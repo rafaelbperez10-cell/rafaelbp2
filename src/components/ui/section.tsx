@@ -7,6 +7,10 @@ interface SectionProps {
   id?: string;
   fullWidth?: boolean;
   style?: React.CSSProperties;
+  as?: 'section' | 'div';
+  role?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
 }
 
 const Section: React.FC<SectionProps> = ({ 
@@ -14,20 +18,29 @@ const Section: React.FC<SectionProps> = ({
   children, 
   id,
   fullWidth = false,
-  style 
+  style,
+  as: Component = 'section',
+  role,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
+  ...props
 }) => {
   return (
-    <section 
+    <Component 
       id={id}
+      role={role}
+      aria-labelledby={ariaLabelledBy}
+      aria-describedby={ariaDescribedBy}
       className={cn(
         'section-padding',
         !fullWidth && 'container mx-auto px-4',
         className
       )}
       style={style}
+      {...props}
     >
       {children}
-    </section>
+    </Component>
   );
 };
 
