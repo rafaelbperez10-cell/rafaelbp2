@@ -6,13 +6,15 @@ interface SectionProps {
   children: React.ReactNode;
   id?: string;
   fullWidth?: boolean;
+  style?: React.CSSProperties;
 }
 
 const Section: React.FC<SectionProps> = ({ 
   className, 
   children, 
   id,
-  fullWidth = false 
+  fullWidth = false,
+  style 
 }) => {
   return (
     <section 
@@ -22,6 +24,7 @@ const Section: React.FC<SectionProps> = ({
         !fullWidth && 'container mx-auto px-4',
         className
       )}
+      style={style}
     >
       {children}
     </section>

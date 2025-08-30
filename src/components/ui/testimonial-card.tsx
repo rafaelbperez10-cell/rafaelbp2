@@ -19,6 +19,16 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
   rating = 5,
   avatar
 }) => {
+  // Create initials from name
+  const getInitials = (fullName: string) => {
+    return fullName
+      .split(' ')
+      .map(word => word.charAt(0))
+      .slice(0, 2)
+      .join('')
+      .toUpperCase();
+  };
+
   return (
     <BaseCard className="h-full">
       <div className="flex flex-col h-full">
@@ -36,12 +46,18 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
 
         {/* Author */}
         <div className="flex items-center">
-          {avatar && (
+          {avatar ? (
             <img 
               src={avatar} 
               alt={name}
               className="w-12 h-12 rounded-full mr-4 object-cover"
             />
+          ) : (
+            <div className="w-12 h-12 rounded-full mr-4 bg-accent/10 border-2 border-accent flex items-center justify-center">
+              <span className="text-accent font-semibold text-sm">
+                {getInitials(name)}
+              </span>
+            </div>
           )}
           <div>
             <p className="font-semibold text-foreground">{name}</p>

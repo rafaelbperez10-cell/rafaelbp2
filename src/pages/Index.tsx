@@ -238,6 +238,51 @@ const Index = () => {
     }
   ];
 
+  const extendedTestimonials = [
+    {
+      name: 'Carlos Eduardo Mendes',
+      role: 'CEO',
+      company: 'TechCorp Solutions',
+      content: 'A MAP transformou completamente nossa visão estratégica. Em apenas 6 meses, aumentamos nossa receita em 40% e nossa eficiência operacional em 35%. A metodologia deles é realmente diferenciada no mercado.',
+      rating: 5,
+    },
+    {
+      name: 'Ana Beatriz Silva',
+      role: 'Diretora Comercial',
+      company: 'GrowthLab Ventures',  
+      content: 'Parceria excepcional! A metodologia da MAP nos ajudou a estruturar processos que geraram resultados sustentáveis e crescimento consistente. O acompanhamento personalizado fez toda a diferença.',
+      rating: 5,
+    },
+    {
+      name: 'Roberto Santos',
+      role: 'Fundador',
+      company: 'InnovaCorp',
+      content: 'Profissionais altamente qualificados com uma abordagem prática e focada em resultados. O ROI que obtivemos superou todas as expectativas. Recomendo sem hesitação para qualquer empresa que busca crescimento real.',
+      rating: 5,
+    },
+    {
+      name: 'Mariana Costa',
+      role: 'VP de Marketing',
+      company: 'ScaleUp Digital',
+      content: 'O Método MAP revolucionou nossa estratégia de marketing. Implementamos processos data-driven que triplicaram nossos leads qualificados em 8 meses. A equipe é excepcional e muito dedicada.',
+      rating: 5,
+    },
+    {
+      name: 'João Pedro Lima',
+      role: 'Diretor Executivo',
+      company: 'NextGen Business',
+      content: 'A transformação digital que a MAP conduziu em nossa empresa foi surpreendente. Automatizamos 70% dos processos manuais e aumentamos nossa produtividade significativamente. Investimento que se paga rapidamente.',
+      rating: 5,
+    },
+    {
+      name: 'Fernanda Oliveira',
+      role: 'Sócia-Diretora',
+      company: 'Pinnacle Consulting',
+      content: 'Trabalhar com a MAP foi uma das melhores decisões que tomamos. Eles não apenas entregaram resultados, mas nos capacitaram para manter o crescimento sustentável. A metodologia é realmente eficaz.',
+      rating: 5,
+    }
+  ];
+
   const testimonials = [
     {
       name: 'Carlos Mendes',
@@ -581,6 +626,41 @@ const Index = () => {
               </div>
             </BaseCard>
           ))}
+        </div>
+      </Section>
+
+      {/* Testimonials Section */}
+      <Section 
+        id="depoimentos" 
+        className="relative"
+        style={{ backgroundColor: '#1A1A1A' }}
+      >
+        <div 
+          className="absolute inset-0 border border-opacity-30 rounded-3xl mx-4"
+          style={{ borderColor: '#333333' }}
+        />
+        <div className="relative z-10">
+          <SectionHeader
+            subtitle="Depoimentos"
+            title="O que nossos clientes dizem"
+            description="Histórias reais de transformação e sucesso de empresas que escolheram a MAP para acelerar seu crescimento."
+          />
+          <div className="grid md:grid-cols-2 gap-8 auto-rows-fr">
+            {extendedTestimonials.map((testimonial, index) => (
+              <TestimonialCard key={index} {...testimonial} />
+            ))}
+          </div>
+          
+          <div className="text-center mt-16">
+            <CtaButton 
+              variant="success" 
+              size="lg"
+              onClick={() => scrollToSection('#contato')}
+            >
+              Quero Resultados Assim
+              <ArrowRight size={20} className="ml-2" />
+            </CtaButton>
+          </div>
         </div>
       </Section>
 

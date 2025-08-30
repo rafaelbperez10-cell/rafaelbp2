@@ -47,13 +47,15 @@ const Footer: React.FC = () => {
             <h4 className="font-montserrat font-semibold text-foreground mb-6">
               Menu
             </h4>
-            <nav className="space-y-3">
+            <nav className="space-y-4 mb-6">
               {[
                 { label: 'Início', href: '#inicio' },
                 { label: 'Serviços', href: '#servicos' },
+                { label: 'Método MAP', href: '#metodo-map' },
+                { label: 'Comparação', href: '#comparacao' },
                 { label: 'Metodologia', href: '#metodologia' },
-                { label: 'Cases', href: '#cases' },
-                { label: 'Sobre', href: '#sobre' }
+                { label: 'Depoimentos', href: '#depoimentos' },
+                { label: 'Cases', href: '#cases' }
               ].map((item) => (
                 <button
                   key={item.label}
