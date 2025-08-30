@@ -1,0 +1,20 @@
+# Redirects for MAP Assessoria Production
+
+# Force HTTPS redirect
+http://map-assessoria.com/* https://map-assessoria.com/:splat 301!
+http://www.map-assessoria.com/* https://www.map-assessoria.com/:splat 301!
+
+# Redirect www to non-www (or vice versa based on preference)
+https://www.map-assessoria.com/* https://map-assessoria.com/:splat 301!
+
+# SPA Fallback - serve index.html for all non-file routes
+/*    /index.html   200
+
+# API redirects to Supabase Edge Functions
+/api/contact-form  https://your-project.supabase.co/functions/v1/contact-form  200
+/api/*  https://your-project.supabase.co/functions/v1/:splat  200
+
+# Redirect legacy URLs (if any)
+/contato  /#contato  301
+/sobre    /#sobre    301
+/servicos /#servicos 301

@@ -1,14 +1,26 @@
-User-agent: Googlebot
+User-agent: *
 Allow: /
 
-User-agent: Bingbot
+# Sitemap
+Sitemap: https://map-assessoria.com/sitemap.xml
+
+# Block admin areas (if any)  
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*.json$
+
+# SEO directives
+Crawl-delay: 1
+
+# Social media bots
+User-agent: facebookexternalhit/*
 Allow: /
 
 User-agent: Twitterbot
 Allow: /
 
-User-agent: facebookexternalhit
+User-agent: Googlebot
 Allow: /
 
-User-agent: *
+User-agent: Bingbot
 Allow: /
