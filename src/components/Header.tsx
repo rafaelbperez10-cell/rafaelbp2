@@ -14,6 +14,7 @@ const Header: React.FC = () => {
     { label: 'Metodologia', href: '#metodologia' },
     { label: 'Tecnologia', href: '#tecnologia' },
     { label: 'Depoimentos', href: '#depoimentos' },
+    { label: 'FAQ', href: '#faq' },
     { label: 'Cases', href: '#cases' },
     { label: 'Sobre', href: '#sobre' },
     { label: 'Contato', href: '#contato' }

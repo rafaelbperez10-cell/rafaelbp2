@@ -11,6 +11,8 @@ import Stepper from '@/components/ui/stepper';
 import TabsCustom from '@/components/ui/tabs-custom';
 import ComparisonTable from '@/components/ui/comparison-table';
 import LogoCloud from '@/components/ui/logo-cloud';
+import FaqAccordion from '@/components/ui/faq-accordion';
+import { useStructuredData } from '@/hooks/useStructuredData';
 import { 
   GoogleAnalyticsLogo, 
   HubSpotLogo, 
@@ -26,6 +28,46 @@ import {
 import { ArrowRight, Target, TrendingUp, Users, Award, CheckCircle, Zap, Shield, Lightbulb, BarChart3, Settings, Mail } from 'lucide-react';
 
 const Index = () => {
+  const faqData = [
+    {
+      question: "Quanto tempo leva para ver resultados com a metodologia MAP?",
+      answer: "Os primeiros resultados começam a aparecer entre 30 a 60 dias após o início da implementação. Resultados mais significativos, como aumento de ROI e eficiência operacional, são observados entre 3 a 6 meses. Nossa metodologia foi desenvolvida para gerar impacto rápido mantendo sustentabilidade a longo prazo."
+    },
+    {
+      question: "A MAP trabalha com empresas de que porte?",
+      answer: "Atendemos desde startups em crescimento até grandes corporações. Nosso foco está em empresas que buscam crescimento acelerado e têm faturamento anual entre R$ 1 milhão e R$ 100 milhões. Cada projeto é personalizado conforme o porte e necessidades específicas do cliente."
+    },
+    {
+      question: "Qual o diferencial da MAP em relação a outras consultorias?",
+      answer: "Nossa metodologia proprietária integra 4 pilares: Branding, Marketing, Arquitetura de Vendas e Dados. Oferecemos acompanhamento personalizado por 12 meses, ROI médio de 200%+ comprovado em mais de 500 empresas, e uma equipe multidisciplinar dedicada exclusivamente ao seu projeto."
+    },
+    {
+      question: "Como funciona o processo de diagnóstico inicial?",
+      answer: "O diagnóstico MAP é realizado em 3 etapas: (1) Análise estratégica completa da empresa, mercado e concorrência; (2) Auditoria de processos internos e tecnologias utilizadas; (3) Identificação de oportunidades e definição de objetivos mensuráveis. Todo o processo leva de 2 a 3 semanas."
+    },
+    {
+      question: "A MAP oferece garantia de resultados?",
+      answer: "Sim, oferecemos garantia de resultados baseada em KPIs pré-definidos em contrato. Caso os resultados acordados não sejam atingidos no prazo estabelecido, estendemos o acompanhamento sem custos adicionais até que as metas sejam alcançadas."
+    },
+    {
+      question: "Posso cancelar o projeto durante a implementação?",
+      answer: "Oferecemos flexibilidade contratual com cláusulas de saída transparentes. O cancelamento pode ser feito com 30 dias de antecedência, pagando apenas pelos serviços já executados. Nosso histórico mostra 98% de satisfação e conclusão dos projetos iniciados."
+    },
+    {
+      question: "A equipe MAP fica dedicada ao meu projeto?",
+      answer: "Sim, cada projeto conta com uma equipe multidisciplinar dedicada composta por: consultor estratégico sênior, especialista em marketing digital, analista de dados e gerente de projetos. A equipe tem disponibilidade semanal garantida e acesso direto via WhatsApp e reuniões regulares."
+    },
+    {
+      question: "Como é feito o acompanhamento dos resultados?",
+      answer: "Utilizamos dashboards em tempo real com KPIs estratégicos, relatórios executivos semanais, reuniões de acompanhamento quinzenais e reviews mensais com toda a equipe. Você tem acesso 24/7 aos dados através da nossa plataforma exclusiva de monitoramento."
+    }
+  ];
+
+  // Generate structured data for FAQ
+  useStructuredData({
+    type: 'FAQPage',
+    faqs: faqData
+  });
   const services = [
     {
       icon: Target,
@@ -795,6 +837,33 @@ const Index = () => {
                 Compromisso com a excelência em cada projeto, superando expectativas e gerando impacto real.
               </p>
             </BaseCard>
+          </div>
+        </div>
+      </Section>
+
+      {/* FAQ Section */}
+      <Section id="faq" className="bg-gradient-subtle">
+        <SectionHeader
+          subtitle="Perguntas Frequentes"
+          title="Tire suas dúvidas sobre a MAP"
+          description="Respostas para as principais questões sobre nossa metodologia, processos e como podemos transformar seu negócio."
+        />
+        
+        <div className="max-w-4xl mx-auto">
+          <FaqAccordion items={faqData} />
+          
+          <div className="text-center mt-12">
+            <p className="text-muted-foreground mb-6">
+              Não encontrou a resposta que procurava?
+            </p>
+            <CtaButton 
+              variant="accent" 
+              size="lg"
+              onClick={() => scrollToSection('#contato')}
+            >
+              Fale com Nossa Equipe
+              <ArrowRight size={20} className="ml-2" />
+            </CtaButton>
           </div>
         </div>
       </Section>
