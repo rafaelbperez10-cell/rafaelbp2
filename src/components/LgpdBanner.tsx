@@ -22,8 +22,11 @@ const LgpdBanner: React.FC = () => {
     }));
     setIsVisible(false);
     
-    // Aqui você pode inicializar GA4 e Pixel
-    // initializeAnalytics();
+    // Trigger script loading by dispatching storage event
+    window.dispatchEvent(new StorageEvent('storage', {
+      key: 'lgpd-consent',
+      newValue: localStorage.getItem('lgpd-consent')
+    }));
   };
 
   const handleAcceptNecessary = () => {
