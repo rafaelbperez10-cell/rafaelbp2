@@ -4,12 +4,10 @@ import Footer from '@/components/Footer';
 import Section from '@/components/ui/section';
 import SectionHeader from '@/components/ui/section-header';
 import CtaButton from '@/components/ui/cta-button';
-import KpiBadge from '@/components/ui/kpi-badge';
 import TestimonialCard from '@/components/ui/testimonial-card';
 import ContactForm from '@/components/ui/contact-form';
 import BaseCard from '@/components/ui/base-card';
-import { ArrowRight, Target, TrendingUp, Users, Award, CheckCircle, Zap, Shield, Star } from 'lucide-react';
-import heroImage from '@/assets/hero-image.jpg';
+import { ArrowRight, Target, TrendingUp, Users, Award, CheckCircle, Zap, Shield } from 'lucide-react';
 
 const Index = () => {
   const services = [
@@ -95,76 +93,79 @@ const Index = () => {
       <Header />
 
       {/* Hero Section */}
-      <Section id="inicio" className="hero-gradient min-h-screen flex items-center" fullWidth>
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="mb-6 text-balance">
-                Transforme seu negócio com
-                <span className="text-gradient"> alta performance</span>
+      <Section id="inicio" className="min-h-screen flex items-center justify-center" fullWidth>
+        <div 
+          className="w-full min-h-screen flex items-center justify-center"
+          style={{ backgroundColor: '#0A0A0A' }}
+        >
+          <div className="container mx-auto px-4 text-center">
+            <div className="max-w-4xl mx-auto">
+              {/* Main Title */}
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-montserrat font-bold text-white mb-6 leading-tight">
+                Transforme seu negócio com{' '}
+                <span style={{ color: '#F5B400' }}>alta performance</span>
               </h1>
-              <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                Assessoria especializada em estratégias inovadoras que geram resultados excepcionais 
+              
+              {/* Sub-headline */}
+              <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-3xl mx-auto leading-relaxed">
+                Assessoria especializada em estratégias inovadoras que geram{' '}
+                <span style={{ color: '#F5B400' }}>resultados excepcionais</span>{' '}
                 e crescimento sustentável para empresas visionárias.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
+
+              {/* Primary CTA */}
+              <div className="mb-20">
                 <CtaButton 
                   variant="success" 
                   size="lg"
                   onClick={() => scrollToSection('#contato')}
+                  className="text-lg px-12 py-5"
                 >
-                  Agendar Consultoria
-                  <ArrowRight size={20} className="ml-2" />
-                </CtaButton>
-                <CtaButton 
-                  variant="outline" 
-                  size="lg"
-                  onClick={() => scrollToSection('#servicos')}
-                >
-                  Conhecer Serviços
+                  Comece Agora
+                  <ArrowRight size={24} className="ml-3" />
                 </CtaButton>
               </div>
-            </div>
-            <div className="relative">
-              <img 
-                src={heroImage} 
-                alt="Equipe MAP em reunião estratégica"
-                className="rounded-2xl shadow-premium w-full h-auto"
-              />
-              <div className="absolute -bottom-6 -left-6 bg-gradient-accent p-6 rounded-xl shadow-accent">
-                <div className="text-white text-center">
-                  <div className="text-3xl font-bold">+200%</div>
-                  <div className="text-sm opacity-90">ROI Médio</div>
+
+              {/* KPIs Grid */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                <div className="text-center">
+                  <div className="text-4xl md:text-5xl font-montserrat font-bold mb-2" style={{ color: '#F5B400' }}>
+                    500+
+                  </div>
+                  <div className="text-white/70 font-medium text-sm md:text-base">
+                    Empresas Atendidas
+                  </div>
+                </div>
+                
+                <div className="text-center">
+                  <div className="text-4xl md:text-5xl font-montserrat font-bold mb-2" style={{ color: '#33C46A' }}>
+                    95%
+                  </div>
+                  <div className="text-white/70 font-medium text-sm md:text-base">
+                    Taxa de Sucesso
+                  </div>
+                </div>
+                
+                <div className="text-center">
+                  <div className="text-4xl md:text-5xl font-montserrat font-bold mb-2" style={{ color: '#F5B400' }}>
+                    10+
+                  </div>
+                  <div className="text-white/70 font-medium text-sm md:text-base">
+                    Anos de Experiência
+                  </div>
+                </div>
+                
+                <div className="text-center">
+                  <div className="text-4xl md:text-5xl font-montserrat font-bold mb-2" style={{ color: '#33C46A' }}>
+                    200%
+                  </div>
+                  <div className="text-white/70 font-medium text-sm md:text-base">
+                    ROI Médio
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </Section>
-
-      {/* KPIs Section */}
-      <Section className="bg-purple/10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-          <KpiBadge 
-            value="500+" 
-            label="Empresas Atendidas" 
-            variant="accent"
-          />
-          <KpiBadge 
-            value="95%" 
-            label="Taxa de Sucesso" 
-            variant="success"
-          />
-          <KpiBadge 
-            value="10+" 
-            label="Anos de Experiência" 
-            variant="accent"
-          />
-          <KpiBadge 
-            value="200%" 
-            label="ROI Médio" 
-            variant="success"
-          />
         </div>
       </Section>
 
