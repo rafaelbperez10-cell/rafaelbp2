@@ -9,6 +9,7 @@ import ContactForm from '@/components/ui/contact-form';
 import BaseCard from '@/components/ui/base-card';
 import Stepper from '@/components/ui/stepper';
 import TabsCustom from '@/components/ui/tabs-custom';
+import ComparisonTable from '@/components/ui/comparison-table';
 import { ArrowRight, Target, TrendingUp, Users, Award, CheckCircle, Zap, Shield, Lightbulb, BarChart3, Settings } from 'lucide-react';
 
 const Index = () => {
@@ -163,6 +164,79 @@ const Index = () => {
       </div>
     )
   }));
+
+  const comparisonData = [
+    {
+      criteria: 'Diagnóstico Estratégico Completo',
+      prestador: false,
+      agencia: 'Parcial',
+      map: true,
+      tooltip: 'Análise 360° incluindo mercado, concorrência, processos internos e oportunidades'
+    },
+    {
+      criteria: 'Metodologia Proprietária',
+      prestador: false,
+      agencia: false,
+      map: true,
+      tooltip: 'Método MAP exclusivo com 10+ anos de refinamento e cases de sucesso comprovados'
+    },
+    {
+      criteria: 'Acompanhamento Personalizado',
+      prestador: 'Limitado',
+      agencia: 'Básico',
+      map: true,
+      tooltip: 'Mentoria semanal com especialistas dedicados durante toda a implementação'
+    },
+    {
+      criteria: 'ROI Garantido',
+      prestador: false,
+      agencia: false,
+      map: '200%+',
+      tooltip: 'Histórico comprovado de ROI médio superior a 200% em 12 meses'
+    },
+    {
+      criteria: 'Implementação Integrada',
+      prestador: 'Fragmentada',
+      agencia: 'Pontual',
+      map: true,
+      tooltip: 'Integração completa entre branding, marketing, vendas e dados'
+    },
+    {
+      criteria: 'Equipe Multidisciplinar',
+      prestador: false,
+      agencia: 'Limitada',
+      map: true,
+      tooltip: 'Especialistas em estratégia, marketing, tecnologia e gestão'
+    },
+    {
+      criteria: 'Relatórios Executivos',
+      prestador: 'Básicos',
+      agencia: 'Mensais',
+      map: 'Semanais',
+      tooltip: 'Dashboards em tempo real com insights estratégicos e recomendações'
+    },
+    {
+      criteria: 'Suporte Pós-Implementação',
+      prestador: false,
+      agencia: '30 dias',
+      map: '12 meses',
+      tooltip: 'Suporte contínuo para garantir sustentabilidade dos resultados'
+    },
+    {
+      criteria: 'Cases de Sucesso Comprovados',
+      prestador: 'Poucos',
+      agencia: 'Alguns',
+      map: '500+',
+      tooltip: 'Mais de 500 empresas transformadas com resultados mensuráveis'
+    },
+    {
+      criteria: 'Certificações e Reconhecimentos',
+      prestador: false,
+      agencia: 'Limitadas',
+      map: true,
+      tooltip: 'Certificações ISO, premiações de mercado e reconhecimento internacional'
+    }
+  ];
 
   const testimonials = [
     {
@@ -457,6 +531,28 @@ const Index = () => {
             onClick={() => scrollToSection('#contato')}
           >
             Comece Agora!
+            <ArrowRight size={20} className="ml-2" />
+          </CtaButton>
+        </div>
+      </Section>
+
+      {/* Comparison Section */}
+      <Section id="comparacao" className="bg-gradient-subtle">
+        <SectionHeader
+          subtitle="Por que escolher a MAP?"
+          title="Compare e veja a diferença"
+          description="Descubra os diferenciais que fazem da MAP a escolha certa para transformar seu negócio com resultados comprovados."
+        />
+        
+        <ComparisonTable data={comparisonData} />
+        
+        <div className="text-center mt-12">
+          <CtaButton 
+            variant="success" 
+            size="lg"
+            onClick={() => scrollToSection('#contato')}
+          >
+            Quero estes Diferenciais
             <ArrowRight size={20} className="ml-2" />
           </CtaButton>
         </div>

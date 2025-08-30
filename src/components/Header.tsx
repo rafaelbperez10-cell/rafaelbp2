@@ -10,6 +10,7 @@ const Header: React.FC = () => {
     { label: 'Início', href: '#inicio' },
     { label: 'Serviços', href: '#servicos' },
     { label: 'Método MAP', href: '#metodo-map' },
+    { label: 'Comparação', href: '#comparacao' },
     { label: 'Metodologia', href: '#metodologia' },
     { label: 'Cases', href: '#cases' },
     { label: 'Sobre', href: '#sobre' },
