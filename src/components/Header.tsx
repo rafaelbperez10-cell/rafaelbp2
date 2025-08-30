@@ -9,6 +9,7 @@ const Header: React.FC = () => {
   const navigationItems = [
     { label: 'Início', href: '#inicio' },
     { label: 'Serviços', href: '#servicos' },
+    { label: 'Método MAP', href: '#metodo-map' },
     { label: 'Metodologia', href: '#metodologia' },
     { label: 'Cases', href: '#cases' },
     { label: 'Sobre', href: '#sobre' },

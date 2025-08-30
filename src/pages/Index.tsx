@@ -189,6 +189,141 @@ const Index = () => {
         </div>
       </Section>
 
+      {/* Método MAP Section */}
+      <Section id="metodo-map" className="bg-gradient-subtle">
+        <SectionHeader
+          subtitle="Metodologia Exclusiva"
+          title="Método MAP"
+          description="Nossa abordagem integrada combina 4 pilares fundamentais para transformar seu negócio em uma máquina de alta performance e resultados sustentáveis."
+        />
+        
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+          {/* Pilar 1: Branding */}
+          <BaseCard className="text-center">
+            <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Award size={32} className="text-accent" />
+            </div>
+            <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
+              Branding
+            </h3>
+            <ul className="text-muted-foreground space-y-2 text-left">
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Identidade visual consistente
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Posicionamento estratégico
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Diferenciação competitiva
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Experiência do cliente
+              </li>
+            </ul>
+          </BaseCard>
+
+          {/* Pilar 2: Marketing */}
+          <BaseCard className="text-center">
+            <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <TrendingUp size={32} className="text-success" />
+            </div>
+            <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
+              Marketing
+            </h3>
+            <ul className="text-muted-foreground space-y-2 text-left">
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Estratégias multicanal
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Geração de leads qualificados
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Automação inteligente
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                ROI mensurável
+              </li>
+            </ul>
+          </BaseCard>
+
+          {/* Pilar 3: Arquitetura de Vendas */}
+          <BaseCard className="text-center">
+            <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Target size={32} className="text-accent" />
+            </div>
+            <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
+              Arquitetura de Vendas
+            </h3>
+            <ul className="text-muted-foreground space-y-2 text-left">
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Processos estruturados
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                CRM personalizado
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Capacitação de equipes
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Funil otimizado
+              </li>
+            </ul>
+          </BaseCard>
+
+          {/* Pilar 4: Dados */}
+          <BaseCard className="text-center">
+            <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Zap size={32} className="text-success" />
+            </div>
+            <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
+              Dados
+            </h3>
+            <ul className="text-muted-foreground space-y-2 text-left">
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Analytics avançadas
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                KPIs estratégicos
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Business Intelligence
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-success rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                Tomada de decisão data-driven
+              </li>
+            </ul>
+          </BaseCard>
+        </div>
+
+        {/* CTA Secundário */}
+        <div className="text-center">
+          <CtaButton 
+            variant="success" 
+            size="lg"
+            onClick={() => scrollToSection('#contato')}
+          >
+            Comece Agora!
+            <ArrowRight size={20} className="ml-2" />
+          </CtaButton>
+        </div>
+      </Section>
+
       {/* Methodology Section */}
       <Section id="metodologia" className="bg-gradient-subtle">
         <SectionHeader
