@@ -1,31 +1,119 @@
 import React, { useState } from 'react';
-import { Send, User, Mail, MessageSquare, Building } from 'lucide-react';
+import { Send, User, Mail, MessageSquare, Building, Phone } from 'lucide-react';
 import CtaButton from './cta-button';
 import BaseCard from './base-card';
+import PhoneInput from './phone-input';
+import { useToast } from '@/hooks/use-toast';
 
 interface ContactFormProps {
   className?: string;
 }
 
 const ContactForm: React.FC<ContactFormProps> = ({ className }) => {
+  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     company: '',
-    message: ''
+    message: '',
+    consent: false
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value, type } = e.target;
+    const checked = (e.target as HTMLInputElement).checked;
+    
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [name]: type === 'checkbox' ? checked : value
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handlePhoneChange = (value: string) => {
+    setFormData({
+      ...formData,
+      phone: value
+    });
+  };
+
+  const validateForm = () => {
+    if (!formData.name.trim()) {
+      toast({
+        title: "Campo obrigatório",
+        description: "Por favor, preencha seu nome.",
+        variant: "destructive",
+      });
+      return false;
+    }
+
+    if (!formData.email.trim() || !formData.email.includes('@')) {
+      toast({
+        title: "E-mail inválido",
+        description: "Por favor, insira um e-mail válido.",
+        variant: "destructive",
+      });
+      return false;
+    }
+
+    if (!formData.message.trim()) {
+      toast({
+        title: "Campo obrigatório",
+        description: "Por favor, escreva sua mensagem.",
+        variant: "destructive",
+      });
+      return false;
+    }
+
+    if (!formData.consent) {
+      toast({
+        title: "Consentimento necessário",
+        description: "É necessário concordar com os termos de privacidade.",
+        variant: "destructive",
+      });
+      return false;
+    }
+
+    return true;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implementar envio do formulário
-    console.log('Form submitted:', formData);
+    
+    if (!validateForm()) return;
+
+    setIsLoading(true);
+
+    // Simulate form submission (replace with actual implementation)
+    try {
+      // TODO: Implement form submission via Supabase Edge Function
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      toast({
+        title: "Mensagem enviada!",
+        description: "Entraremos em contato em até 24 horas.",
+      });
+
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        company: '',
+        message: '',
+        consent: false
+      });
+      
+    } catch (error) {
+      toast({
+        title: "Erro ao enviar",
+        description: "Tente novamente ou entre em contato por e-mail.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -71,6 +159,23 @@ const ContactForm: React.FC<ContactFormProps> = ({ className }) => {
           </div>
         </div>
 
+        {/* Telefone */}
+        <div>
+          <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
+            Telefone
+          </label>
+          <div className="relative">
+            <Phone size={18} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" />
+            <PhoneInput
+              id="phone"
+              name="phone"
+              value={formData.phone}
+              onChange={handlePhoneChange}
+              className="pl-10"
+            />
+          </div>
+        </div>
+
         {/* Empresa */}
         <div>
           <label htmlFor="company" className="block text-sm font-medium text-foreground mb-2">
@@ -110,14 +215,49 @@ const ContactForm: React.FC<ContactFormProps> = ({ className }) => {
           </div>
         </div>
 
+        {/* LGPD Consent */}
+        <div className="flex items-start space-x-3">
+          <input
+            type="checkbox"
+            id="consent"
+            name="consent"
+            checked={formData.consent}
+            onChange={handleChange}
+            required
+            className="mt-1 w-4 h-4 accent-accent"
+          />
+          <label htmlFor="consent" className="text-sm text-muted-foreground">
+            Concordo em fornecer meus dados para contato conforme a{' '}
+            <a href="/politica-de-privacidade" className="text-accent hover:underline">
+              Política de Privacidade
+            </a>{' '}
+            e autorizo o contato da MAP para esclarecimentos sobre os serviços. *
+          </label>
+        </div>
+
         {/* Submit Button */}
-        <CtaButton type="submit" variant="success" size="lg" className="w-full">
-          <Send size={18} className="mr-2" />
-          Enviar Mensagem
+        <CtaButton 
+          type="submit" 
+          variant="success" 
+          size="lg" 
+          className="w-full"
+          disabled={isLoading}
+        >
+          {isLoading ? (
+            <>
+              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+              Enviando...
+            </>
+          ) : (
+            <>
+              <Send size={18} className="mr-2" />
+              Enviar Mensagem
+            </>
+          )}
         </CtaButton>
 
         <p className="text-xs text-muted-foreground text-center">
-          Ao enviar este formulário, você concorda com nossa Política de Privacidade.
+          Responderemos em até 24 horas. Para urgências, ligue (11) 9999-9999.
         </p>
       </form>
     </BaseCard>

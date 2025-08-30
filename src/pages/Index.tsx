@@ -23,7 +23,7 @@ import {
   MondayLogo, 
   AsanaLogo 
 } from '@/components/TechnologyLogos';
-import { ArrowRight, Target, TrendingUp, Users, Award, CheckCircle, Zap, Shield, Lightbulb, BarChart3, Settings } from 'lucide-react';
+import { ArrowRight, Target, TrendingUp, Users, Award, CheckCircle, Zap, Shield, Lightbulb, BarChart3, Settings, Mail } from 'lucide-react';
 
 const Index = () => {
   const services = [
@@ -806,44 +806,57 @@ const Index = () => {
           title="Pronto para transformar seu negócio?"
           description="Agende uma consultoria gratuita e descubra como podemos acelerar o crescimento da sua empresa."
         />
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          <div>
-            <h3 className="mb-6">Vamos conversar sobre seus desafios</h3>
-            <p className="text-muted-foreground text-lg mb-8">
-              Nossa equipe está pronta para entender suas necessidades e apresentar soluções personalizadas 
-              que gerem resultados excepcionais para seu negócio.
-            </p>
-            <div className="space-y-6">
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center">
-                  <CheckCircle size={20} className="text-accent" />
-                </div>
-                <div>
-                  <h5 className="font-semibold mb-1">Consultoria Gratuita</h5>
-                  <p className="text-sm text-muted-foreground">Primeira análise sem compromisso</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center">
-                  <Target size={20} className="text-success" />
-                </div>
-                <div>
-                  <h5 className="font-semibold mb-1">Estratégia Personalizada</h5>
-                  <p className="text-sm text-muted-foreground">Soluções sob medida para sua empresa</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center">
-                  <TrendingUp size={20} className="text-accent" />
-                </div>
-                <div>
-                  <h5 className="font-semibold mb-1">Resultados Garantidos</h5>
-                  <p className="text-sm text-muted-foreground">Compromisso com o seu sucesso</p>
-                </div>
-              </div>
+        <div className="grid lg:grid-cols-3 gap-8 items-start">
+          {/* Email Card */}
+          <BaseCard className="text-center">
+            <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Mail size={32} className="text-accent" />
             </div>
+            <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
+              Fale Conosco por E-mail
+            </h3>
+            <p className="text-muted-foreground mb-6 leading-relaxed">
+              Envie sua mensagem diretamente para nossa equipe. 
+              Responderemos em até 24 horas com uma proposta personalizada.
+            </p>
+            <CtaButton 
+              variant="accent"
+              size="lg"
+              className="w-full"
+              onClick={() => window.location.href = 'mailto:contato@mapassessoria.com.br?subject=Interesse nos serviços MAP&body=Olá! Gostaria de saber mais sobre os serviços da MAP.'}
+            >
+              <Mail size={18} className="mr-2" />
+              Abrir E-mail
+            </CtaButton>
+          </BaseCard>
+
+          {/* Schedule Card */}
+          <BaseCard className="text-center">
+            <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Target size={32} className="text-success" />
+            </div>
+            <h3 className="text-xl font-montserrat font-semibold mb-4 text-foreground">
+              Agende uma Reunião
+            </h3>
+            <p className="text-muted-foreground mb-6 leading-relaxed">
+              Marque uma consultoria gratuita de 30 minutos para discutir 
+              seus desafios e como podemos ajudar.
+            </p>
+            <CtaButton 
+              variant="success"
+              size="lg"
+              className="w-full"
+              onClick={() => window.open('https://calendly.com/map-assessoria', '_blank')}
+            >
+              <CheckCircle size={18} className="mr-2" />
+              Agende Agora
+            </CtaButton>
+          </BaseCard>
+
+          {/* Contact Form */}
+          <div>
+            <ContactForm />
           </div>
-          <ContactForm />
         </div>
       </Section>
 
