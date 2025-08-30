@@ -8,7 +8,8 @@ import TestimonialCard from '@/components/ui/testimonial-card';
 import ContactForm from '@/components/ui/contact-form';
 import BaseCard from '@/components/ui/base-card';
 import Stepper from '@/components/ui/stepper';
-import { ArrowRight, Target, TrendingUp, Users, Award, CheckCircle, Zap, Shield } from 'lucide-react';
+import TabsCustom from '@/components/ui/tabs-custom';
+import { ArrowRight, Target, TrendingUp, Users, Award, CheckCircle, Zap, Shield, Lightbulb, BarChart3, Settings } from 'lucide-react';
 
 const Index = () => {
   const services = [
@@ -66,6 +67,102 @@ const Index = () => {
       description: 'Monitoramento contínuo e otimização baseada em métricas de performance e ROI.',
     },
   ];
+
+  const servicesData = [
+    {
+      id: 'consultoria-estrategica',
+      label: 'Consultoria Estratégica',
+      title: 'Consultoria Estratégica',
+      intro: 'Desenvolvemos estratégias personalizadas que transformam desafios em oportunidades de crescimento sustentável e alta performance.',
+      features: [
+        'Diagnóstico completo do negócio',
+        'Planejamento estratégico personalizado',
+        'Análise de mercado e concorrência',
+        'Definição de objetivos e KPIs',
+        'Roadmap de implementação',
+        'Acompanhamento mensal de resultados'
+      ]
+    },
+    {
+      id: 'otimizacao-performance',
+      label: 'Otimização de Performance',
+      title: 'Otimização de Performance',
+      intro: 'Identificamos gargalos e implementamos soluções que maximizam a eficiência operacional e aceleram o crescimento dos resultados.',
+      features: [
+        'Auditoria de processos organizacionais',
+        'Mapeamento de fluxos de trabalho',
+        'Implementação de metodologias ágeis',
+        'Automação de processos repetitivos',
+        'Treinamento de equipes',
+        'Monitoramento contínuo de performance'
+      ]
+    },
+    {
+      id: 'desenvolvimento-lideranca',
+      label: 'Desenvolvimento de Liderança',
+      title: 'Desenvolvimento de Liderança',
+      intro: 'Capacitamos líderes e equipes para alta performance através de programas customizados de desenvolvimento e mentoria especializada.',
+      features: [
+        'Assessment de competências de liderança',
+        'Programas de coaching executivo',
+        'Treinamentos comportamentais',
+        'Desenvolvimento de soft skills',
+        'Planos de carreira estruturados',
+        'Mentoria contínua e feedback'
+      ]
+    },
+    {
+      id: 'transformacao-digital',
+      label: 'Transformação Digital',
+      title: 'Transformação Digital',
+      intro: 'Guiamos sua empresa na jornada de transformação digital, implementando tecnologias que impulsionam a inovação e competitividade.',
+      features: [
+        'Diagnóstico de maturidade digital',
+        'Estratégia de transformação tecnológica',
+        'Implementação de ferramentas digitais',
+        'Integração de sistemas e processos',
+        'Cultura data-driven',
+        'Gestão da mudança organizacional'
+      ]
+    }
+  ];
+
+  const serviceTabs = servicesData.map(service => ({
+    id: service.id,
+    label: service.label,
+    content: (
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-12">
+          <h3 className="text-3xl font-montserrat font-bold mb-4 text-foreground">
+            {service.title}
+          </h3>
+          <p className="text-xl text-muted-foreground leading-relaxed">
+            {service.intro}
+          </p>
+        </div>
+        
+        <div className="grid md:grid-cols-2 gap-6 mb-12">
+          {service.features.map((feature, index) => (
+            <div key={index} className="flex items-start space-x-3">
+              <CheckCircle size={20} className="text-success flex-shrink-0 mt-0.5" />
+              <span className="text-muted-foreground">{feature}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center">
+          <CtaButton 
+            variant="accent" 
+            size="lg"
+            onClick={() => scrollToSection('#contato')}
+          >
+            Falar com Especialista
+            <ArrowRight size={20} className="ml-2" />
+          </CtaButton>
+        </div>
+      </div>
+    )
+  }));
 
   const testimonials = [
     {
@@ -226,17 +323,8 @@ const Index = () => {
           title="Soluções que geram resultados excepcionais"
           description="Oferecemos consultoria estratégica personalizada para transformar desafios em oportunidades de crescimento sustentável."
         />
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <BaseCard key={index}>
-              <service.icon size={48} className="text-accent mb-6" />
-              <h3 className="mb-4">{service.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {service.description}
-              </p>
-            </BaseCard>
-          ))}
-        </div>
+        
+        <TabsCustom tabs={serviceTabs} />
       </Section>
 
       {/* Método MAP Section */}
