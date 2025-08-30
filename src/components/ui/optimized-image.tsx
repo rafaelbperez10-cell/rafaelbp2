@@ -46,7 +46,25 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
     const ext = baseSrc.split('.').pop();
     const baseName = baseSrc.replace(`.${ext}`, '');
     
-    return `${baseName}_480w.${ext} 480w, ${baseName}_768w.${ext} 768w, ${baseSrc} ${width}w`;
+    // Generate multiple sizes for responsive design
+    const sizes = [480, 768, 1024, 1200];
+    const srcSetItems = sizes
+      .filter(size => size <= width)
+      .map(size => `${baseName}_${size}w.webp ${size}w`)
+      .concat(`${baseSrc} ${width}w`);
+    
+    return srcSetItems.join(', ');
+  };
+
+  // Generate WebP source for modern browsers
+  const generateWebPSrc = (baseSrc: string) => {
+    const isExternalUrl = baseSrc.startsWith('http');
+    if (isExternalUrl) return undefined;
+    
+    const ext = baseSrc.split('.').pop();
+    const baseName = baseSrc.replace(`.${ext}`, '');
+    
+    return `${baseName}.webp`;
   };
 
   const aspectRatio = height / width;
@@ -78,25 +96,32 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
         />
       )}
 
-      {/* Main image */}
-      <img
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        srcSet={generateSrcSet(src)}
-        sizes={sizes || `(max-width: 768px) 100vw, (max-width: 1200px) 50vw, ${width}px`}
-        loading={priority ? 'eager' : 'lazy'}
-        decoding="async"
-        onLoad={handleLoad}
-        onError={handleError}
-        className={cn(
-          "w-full h-full object-cover transition-opacity duration-300",
-          isLoaded ? "opacity-100" : "opacity-0",
-          hasError && "hidden"
-        )}
-        {...props}
-      />
+      {/* Modern browsers: WebP with fallback */}
+      <picture>
+        <source 
+          srcSet={generateSrcSet(generateWebPSrc(src) || src)} 
+          sizes={sizes || `(max-width: 768px) 100vw, (max-width: 1200px) 50vw, ${width}px`}
+          type="image/webp" 
+        />
+        <img
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          srcSet={generateSrcSet(src)}
+          sizes={sizes || `(max-width: 768px) 100vw, (max-width: 1200px) 50vw, ${width}px`}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          onLoad={handleLoad}
+          onError={handleError}
+          className={cn(
+            "w-full h-full object-cover transition-opacity duration-300",
+            isLoaded ? "opacity-100" : "opacity-0",
+            hasError && "hidden"
+          )}
+          {...props}
+        />
+      </picture>
 
       {/* Error fallback */}
       {hasError && (
