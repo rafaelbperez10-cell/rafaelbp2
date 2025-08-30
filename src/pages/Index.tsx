@@ -7,6 +7,7 @@ import CtaButton from '@/components/ui/cta-button';
 import TestimonialCard from '@/components/ui/testimonial-card';
 import ContactForm from '@/components/ui/contact-form';
 import BaseCard from '@/components/ui/base-card';
+import Stepper from '@/components/ui/stepper';
 import { ArrowRight, Target, TrendingUp, Users, Award, CheckCircle, Zap, Shield } from 'lucide-react';
 
 const Index = () => {
@@ -25,6 +26,21 @@ const Index = () => {
       icon: Users,
       title: 'Desenvolvimento de Liderança',
       description: 'Capacitação de líderes e equipes para alta performance através de programas customizados e mentoria especializada.',
+    },
+  ];
+
+  const processSteps = [
+    {
+      title: 'Analisar',
+      description: 'Diagnóstico completo da situação atual, identificando oportunidades e gargalos estratégicos do seu negócio.',
+    },
+    {
+      title: 'Planejar',
+      description: 'Desenvolvimento de estratégia personalizada com objetivos claros, métricas definidas e cronograma realista.',
+    },
+    {
+      title: 'Executar',
+      description: 'Implementação guiada com acompanhamento contínuo, ajustes estratégicos e monitoramento de resultados.',
     },
   ];
 
@@ -166,6 +182,40 @@ const Index = () => {
               </div>
             </div>
           </div>
+        </div>
+      </Section>
+
+      {/* Process Section */}
+      <Section>
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left Column - Headline and Support Text */}
+          <div>
+            <h2 className="mb-6 text-balance">
+              Nossa abordagem <span style={{ color: '#F5B400' }}>sistemática</span> para seu sucesso
+            </h2>
+            <p className="text-xl text-muted-foreground leading-relaxed">
+              Desenvolvemos uma metodologia comprovada que combina análise estratégica, 
+              planejamento personalizado e execução orientada por resultados. 
+              Cada etapa é cuidadosamente estruturada para maximizar o impacto e 
+              garantir a transformação sustentável do seu negócio.
+            </p>
+          </div>
+
+          {/* Right Column - Process Steps */}
+          <div>
+            <Stepper steps={processSteps} />
+          </div>
+        </div>
+
+        {/* Bridge Paragraph */}
+        <div className="mt-16 max-w-4xl mx-auto text-center">
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            A MAP estrutura cada projeto com base nessa metodologia, oferecendo 
+            <span style={{ color: '#F5B400' }}> serviços especializados</span> que se 
+            complementam para gerar resultados excepcionais. Nossa equipe multidisciplinar 
+            trabalha de forma integrada, garantindo que cada etapa seja executada com 
+            excelência e foco total no seu crescimento.
+          </p>
         </div>
       </Section>
 
