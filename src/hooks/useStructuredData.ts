@@ -6,11 +6,17 @@ interface FaqItem {
 }
 
 interface StructuredDataProps {
-  type: 'FAQPage';
+  type: 'FAQPage' | 'PrivacyPolicy';
   faqs?: FaqItem[];
+  privacyPolicy?: {
+    name: string;
+    description: string;
+    url: string;
+    organization: string;
+  };
 }
 
-export const useStructuredData = ({ type, faqs }: StructuredDataProps) => {
+export const useStructuredData = ({ type, faqs, privacyPolicy }: StructuredDataProps) => {
   useEffect(() => {
     // Remove any existing structured data script
     const existingScript = document.querySelector('script[type="application/ld+json"][data-structured-data]');
@@ -35,6 +41,23 @@ export const useStructuredData = ({ type, faqs }: StructuredDataProps) => {
       };
     }
 
+    if (type === 'PrivacyPolicy' && privacyPolicy) {
+      structuredData = {
+        "@context": "https://schema.org",
+        "@type": "PrivacyPolicy",
+        "name": privacyPolicy.name,
+        "description": privacyPolicy.description,
+        "url": privacyPolicy.url,
+        "publisher": {
+          "@type": "Organization",
+          "name": privacyPolicy.organization,
+          "url": "https://map-assessoria.com"
+        },
+        "dateModified": new Date().toISOString(),
+        "inLanguage": "pt-BR"
+      };
+    }
+
     // Create and inject the structured data script
     const script = document.createElement('script');
     script.type = 'application/ld+json';
@@ -49,5 +72,5 @@ export const useStructuredData = ({ type, faqs }: StructuredDataProps) => {
         scriptToRemove.remove();
       }
     };
-  }, [type, faqs]);
+  }, [type, faqs, privacyPolicy]);
 };
