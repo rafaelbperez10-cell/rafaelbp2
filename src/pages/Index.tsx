@@ -10,6 +10,19 @@ import BaseCard from '@/components/ui/base-card';
 import Stepper from '@/components/ui/stepper';
 import TabsCustom from '@/components/ui/tabs-custom';
 import ComparisonTable from '@/components/ui/comparison-table';
+import LogoCloud from '@/components/ui/logo-cloud';
+import { 
+  GoogleAnalyticsLogo, 
+  HubSpotLogo, 
+  SalesforceLogo, 
+  PowerBILogo, 
+  SlackLogo, 
+  NotionLogo, 
+  ZapierLogo, 
+  TableauLogo, 
+  MondayLogo, 
+  AsanaLogo 
+} from '@/components/TechnologyLogos';
 import { ArrowRight, Target, TrendingUp, Users, Award, CheckCircle, Zap, Shield, Lightbulb, BarChart3, Settings } from 'lucide-react';
 
 const Index = () => {
@@ -281,6 +294,19 @@ const Index = () => {
       content: 'Trabalhar com a MAP foi uma das melhores decisões que tomamos. Eles não apenas entregaram resultados, mas nos capacitaram para manter o crescimento sustentável. A metodologia é realmente eficaz.',
       rating: 5,
     }
+  ];
+
+  const technologyLogos = [
+    { name: 'Google Analytics', logo: <GoogleAnalyticsLogo /> },
+    { name: 'HubSpot', logo: <HubSpotLogo /> },
+    { name: 'Salesforce', logo: <SalesforceLogo /> },
+    { name: 'Microsoft Power BI', logo: <PowerBILogo /> },
+    { name: 'Slack', logo: <SlackLogo /> },
+    { name: 'Notion', logo: <NotionLogo /> },
+    { name: 'Zapier', logo: <ZapierLogo /> },
+    { name: 'Tableau', logo: <TableauLogo /> },
+    { name: 'Monday.com', logo: <MondayLogo /> },
+    { name: 'Asana', logo: <AsanaLogo /> }
   ];
 
   const testimonials = [
@@ -626,6 +652,33 @@ const Index = () => {
               </div>
             </BaseCard>
           ))}
+        </div>
+      </Section>
+
+      {/* Technology Section */}
+      <Section id="tecnologia">
+        <SectionHeader
+          subtitle="Tecnologias & Ferramentas"
+          title="Integramos as melhores soluções do mercado"
+          description="Utilizamos um ecossistema de ferramentas líderes de mercado para maximizar a eficiência e gerar insights estratégicos que impulsionam resultados."
+        />
+        
+        <LogoCloud logos={technologyLogos} />
+        
+        <div className="text-center mt-12">
+          <p className="text-muted-foreground mb-8 max-w-3xl mx-auto">
+            Nossa metodologia integra essas tecnologias de forma inteligente, 
+            criando um <span className="text-accent font-semibold">ecossistema otimizado</span> que 
+            automatiza processos, centraliza dados e acelera a tomada de decisões estratégicas.
+          </p>
+          <CtaButton 
+            variant="accent" 
+            size="lg"
+            onClick={() => scrollToSection('#contato')}
+          >
+            Ver Nossa Stack Completa
+            <ArrowRight size={20} className="ml-2" />
+          </CtaButton>
         </div>
       </Section>
 
